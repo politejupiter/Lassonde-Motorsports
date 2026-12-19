@@ -13,6 +13,35 @@ a{color:#FF5A66}a:hover{color:#ffffff}
 button{font:inherit}
 </style>
 <style>:root{--accent:#E31837}html{scroll-behavior:smooth}</style>
+<style>
+/* ===== Gallery: event tabs, photo grid, lightbox ===== */
+.g-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0 6px}
+.g-tab{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-bottom:3px solid #2E2E32;background:#141416;color:#E6E6E6;font-family:'Quantico';font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transform:skewX(-8deg)}
+.g-tab>*{transform:skewX(8deg)}
+.g-tab:hover{border-bottom-color:var(--accent)}
+.g-tab[aria-selected="true"]{background:var(--accent);border-bottom-color:var(--accent);color:#fff}
+.g-tab .g-count{font-weight:400;font-size:13px;color:#FF5A66}
+.g-tab[aria-selected="true"] .g-count{color:#fff;opacity:.85}
+.g-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;padding:22px 0;margin-bottom:20px;border-top:1px solid #2E2E32}
+.g-head h3{margin:0;font-family:'Quantico';font-weight:700;font-style:italic;font-size:clamp(26px,3vw,38px);line-height:1;text-transform:uppercase}
+.g-meta{margin:8px 0 0;font-family:'Quantico';font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#FF5A66}
+.g-blurb{margin:0;max-width:460px;color:#9A9A9A}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));grid-auto-rows:220px;gap:12px}
+@media (min-width:640px){.g-grid>:first-child{grid-column:span 2;grid-row:span 2}}
+.g-ph{display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;background:repeating-linear-gradient(135deg,#18181A 0 18px,#1C1C1E 18px 36px);font-family:'Quantico';font-size:11px;color:#9A9A9A;text-transform:uppercase;letter-spacing:.06em}
+.g-photo{position:relative;padding:0;border:0;background:#141416;cursor:zoom-in;overflow:hidden}
+.g-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.g-photo:hover img{transform:scale(1.04)}
+.g-photo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.g-lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.94)}
+.g-lb[hidden]{display:none}
+.g-lb figure{margin:0;max-width:min(1400px,92vw);text-align:center}
+.g-lb img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
+.g-lb figcaption{margin-top:12px;font-family:'Quantico';font-size:14px;color:#9A9A9A;letter-spacing:.04em}
+.g-lb button{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:1px solid #444;background:rgba(0,0,0,.5);color:#fff;font-size:26px;cursor:pointer}
+.g-lb button:hover{background:var(--accent);border-color:var(--accent)}
+.g-lb .g-x{top:18px;right:18px}.g-lb .g-prev{left:18px;top:50%;transform:translateY(-50%)}.g-lb .g-next{right:18px;top:50%;transform:translateY(-50%)}
+</style>
 </head>
 <body>
 <div style="width: 100%; background: #0B0B0C; color: #F2F2F2; font-family: 'Quantico', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
@@ -166,13 +195,14 @@ button{font:inherit}
   <section id="gallery" style="padding: 96px clamp(20px, 4vw, 56px)">
     <div style="max-width: 1320px; margin: 0 auto">
       <h2 style="margin: 0 0 32px; font-family: 'Quantico'; font-weight: 700; font-style: italic; font-size: clamp(32px, 4vw, 52px); text-transform: uppercase">From the shop &amp; the track</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); grid-auto-rows: 220px; gap: 12px">
-        <div style="grid-column: span 2; grid-row: span 2; display: flex; align-items: flex-end; padding: 14px; background: repeating-linear-gradient(135deg, #18181A 0 18px, #1C1C1E 18px 36px); font-family: 'Quantico'; font-size: 11px; color: #9A9A9A; text-transform: uppercase">Event photo — car on track</div>
-        <div style="display: flex; align-items: flex-end; padding: 14px; background: repeating-linear-gradient(135deg, #18181A 0 18px, #1C1C1E 18px 36px); font-family: 'Quantico'; font-size: 11px; color: #9A9A9A; text-transform: uppercase">Welding / machining</div>
-        <div style="display: flex; align-items: flex-end; padding: 14px; background: repeating-linear-gradient(135deg, #18181A 0 18px, #1C1C1E 18px 36px); font-family: 'Quantico'; font-size: 11px; color: #9A9A9A; text-transform: uppercase">Driver in cockpit</div>
-        <div style="display: flex; align-items: flex-end; padding: 14px; background: repeating-linear-gradient(135deg, #18181A 0 18px, #1C1C1E 18px 36px); font-family: 'Quantico'; font-size: 11px; color: #9A9A9A; text-transform: uppercase">Detail — suspension</div>
-        <div style="display: flex; align-items: flex-end; padding: 14px; background: repeating-linear-gradient(135deg, #18181A 0 18px, #1C1C1E 18px 36px); font-family: 'Quantico'; font-size: 11px; color: #9A9A9A; text-transform: uppercase">Team photo at event</div>
-      </div>
+      <div id="gallery-tabs" class="g-tabs" role="tablist" aria-label="Events"></div>
+      <div id="gallery-panel" role="tabpanel"></div>
+    </div>
+    <div id="lightbox" class="g-lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="g-x" aria-label="Close">&#x2715;</button>
+      <button type="button" class="g-prev" aria-label="Previous photo">&#x2039;</button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="g-next" aria-label="Next photo">&#x203A;</button>
     </div>
   </section>
 
@@ -323,6 +353,72 @@ document.getElementById('sponsor-tiers').innerHTML = TIERS.map((t) => {
             </div>
           </div>`;
 }).join('');
+
+// ===== Gallery — one tab per event =====
+// To add photos: put the image files in the event's folder (e.g. assets/gallery/honda-indy/),
+// then list them in that event's photos array:  { src: 'assets/gallery/honda-indy/01.jpg', alt: 'Car in the paddock' }
+// An event with no photos shows placeholder tiles.
+const GALLERY = [
+  {
+    name: "FSAE Michigan '26", date: 'May 2026', place: 'Michigan International Speedway',
+    blurb: '[A line about how the team did at FSAE Michigan 2026.]',
+    photos: []
+  },
+  {
+    name: 'Honda Indy', date: '[Date]', place: 'Exhibition Place, Toronto',
+    blurb: '[A line about showing the car at the Honda Indy Toronto.]',
+    photos: []
+  },
+  {
+    name: 'Red Bull × LM', date: '[Date]', place: '[Location]',
+    blurb: '[A line about the Red Bull × Lassonde Motorsports event.]',
+    photos: []
+  }
+];
+
+(function () {
+  const tabs = document.getElementById('gallery-tabs'), panel = document.getElementById('gallery-panel');
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+  let cur = 0, shown = 0, lastFocus = null;
+
+  function render() {
+    tabs.innerHTML = GALLERY.map((g, i) => `<button type="button" role="tab" class="g-tab" data-i="${i}" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}"><span>${esc(g.name)}</span><span class="g-count">${g.photos.length ? g.photos.length + ' photos' : ''}</span></button>`).join('');
+    const g = GALLERY[cur];
+    const tiles = g.photos.length
+      ? g.photos.map((p, i) => `<button type="button" class="g-photo" data-p="${i}" aria-label="Open photo ${i + 1} of ${g.photos.length}${p.alt ? ': ' + esc(p.alt) : ''}"><img src="${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy"></button>`).join('')
+      : ['Car on track', 'Team in the pits', 'Driver in the cockpit', 'Scrutineering', 'Team photo', 'Details & behind the scenes'].map((t) => `<div class="g-ph">Photo — ${t}</div>`).join('');
+    panel.innerHTML = `<div class="g-head"><div><h3>${esc(g.name)}</h3><p class="g-meta">${esc(g.date)} · ${esc(g.place)}</p></div><p class="g-blurb">${esc(g.blurb)}</p></div><div class="g-grid">${tiles}</div>`;
+  }
+
+  tabs.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    cur = Number(b.dataset.i); render(); tabs.querySelector(`[data-i="${cur}"]`).focus();
+  });
+  tabs.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); cur = (cur + d + GALLERY.length) % GALLERY.length; render(); tabs.querySelector(`[data-i="${cur}"]`).focus();
+  });
+
+  function show(i) {
+    const ps = GALLERY[cur].photos; shown = (i + ps.length) % ps.length;
+    lbImg.src = ps[shown].src; lbImg.alt = ps[shown].alt || '';
+    lbCap.textContent = `${GALLERY[cur].name} — ${shown + 1} / ${ps.length}${ps[shown].alt ? ' · ' + ps[shown].alt : ''}`;
+  }
+  function close() { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    lastFocus = b; show(Number(b.dataset.p)); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.g-x').focus();
+  });
+  lb.querySelector('.g-x').addEventListener('click', close);
+  lb.querySelector('.g-prev').addEventListener('click', () => show(shown - 1));
+  lb.querySelector('.g-next').addEventListener('click', () => show(shown + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(shown - 1); else if (e.key === 'ArrowRight') show(shown + 1);
+  });
+  render();
+})();
 
 // Countdown — FSAE Michigan 2027 starts May 12, 2027, 8:00 AM Eastern (EDT, UTC-4)
 const TARGET = Date.parse('2027-05-12T08:00:00-04:00');
