@@ -25,7 +25,6 @@ button{font:inherit}
 .g-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;padding:22px 0;margin-bottom:20px;border-top:1px solid #2E2E32}
 .g-head h3{margin:0;font-family:'Quantico';font-weight:700;font-style:italic;font-size:clamp(26px,3vw,38px);line-height:1;text-transform:uppercase}
 .g-meta{margin:8px 0 0;font-family:'Quantico';font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#FF5A66}
-.g-blurb{margin:0;max-width:460px;color:#9A9A9A}
 .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));grid-auto-rows:220px;gap:12px}
 @media (min-width:640px){.g-grid>:first-child{grid-column:span 2;grid-row:span 2}}
 .g-ph{display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;background:repeating-linear-gradient(135deg,#18181A 0 18px,#1C1C1E 18px 36px);font-family:'Quantico';font-size:11px;color:#9A9A9A;text-transform:uppercase;letter-spacing:.06em}
@@ -237,7 +236,7 @@ button{font:inherit}
         
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
-        <a href="#sponsors" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #0B0B0C; color: #fff; text-decoration: none; font-family: 'Quantico'; font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase">Download sponsorship package</a>
+        <a href="assets/docs/Lassonde-Motorsports-Sponsorship-Package.pdf" download="Lassonde-Motorsports-Sponsorship-Package.pdf" type="application/pdf" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #0B0B0C; color: #fff; text-decoration: none; font-family: 'Quantico'; font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase">Download sponsorship package</a>
         <a href="mailto:lassondemotorsports@gmail.com" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 2px solid #0B0B0C; color: #0B0B0C; text-decoration: none; font-family: 'Quantico'; font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase">Email the team</a>
       </div>
     </div>
@@ -361,7 +360,6 @@ document.getElementById('sponsor-tiers').innerHTML = TIERS.map((t) => {
 const GALLERY = [
   {
     name: "FSAE Michigan '26", date: 'May 2026', place: 'Michigan International Speedway',
-    blurb: '[A line about how the team did at FSAE Michigan 2026.]',
     photos: [
       { src: 'assets/gallery/fsae-michigan-2026/01.jpg', alt: 'The team at Michigan International Speedway' },
       { src: 'assets/gallery/fsae-michigan-2026/02.jpg', alt: 'Arriving at Michigan International Speedway' },
@@ -382,7 +380,6 @@ const GALLERY = [
   },
   {
     name: 'Honda Indy', date: 'August 15, 2026', place: 'Exhibition Place, Toronto',
-    blurb: '[A line about showing the car at the Honda Indy Toronto.]',
     photos: [
       { src: 'assets/gallery/honda-indy/01.jpg', alt: 'The car on display under the tents' },
       { src: 'assets/gallery/honda-indy/02.jpg', alt: 'Car on display with visitors' },
@@ -400,7 +397,6 @@ const GALLERY = [
   },
   {
     name: 'Red Bull × LM', date: 'October 26, 2026', place: '[Location]',
-    blurb: '[A line about the Red Bull × Lassonde Motorsports event.]',
     photos: [
       { src: 'assets/gallery/redbull-x-lm/01.jpg', alt: 'The crowd at the event' },
       { src: 'assets/gallery/redbull-x-lm/02.jpg', alt: 'Group photo with Red Bull' },
@@ -429,7 +425,7 @@ const GALLERY = [
     const tiles = g.photos.length
       ? g.photos.map((p, i) => `<button type="button" class="g-photo" data-p="${i}" aria-label="Open photo ${i + 1} of ${g.photos.length}${p.alt ? ': ' + esc(p.alt) : ''}"><img src="${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy"></button>`).join('')
       : ['Car on track', 'Team in the pits', 'Driver in the cockpit', 'Scrutineering', 'Team photo', 'Details & behind the scenes'].map((t) => `<div class="g-ph">Photo — ${t}</div>`).join('');
-    panel.innerHTML = `<div class="g-head"><div><h3>${esc(g.name)}</h3><p class="g-meta">${esc(g.date)} · ${esc(g.place)}</p></div><p class="g-blurb">${esc(g.blurb)}</p></div><div class="g-grid">${tiles}</div>`;
+    panel.innerHTML = `<div class="g-head"><div><h3>${esc(g.name)}</h3><p class="g-meta">${esc(g.date)} · ${esc(g.place)}</p></div></div><div class="g-grid">${tiles}</div>`;
   }
 
   tabs.addEventListener('click', (e) => {
