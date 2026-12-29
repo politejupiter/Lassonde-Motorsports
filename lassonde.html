@@ -102,7 +102,7 @@ button{font:inherit}
   <!-- STAT STRIP -->
   <section aria-label="Team at a glance" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-bottom: 1px solid #173650; text-align: center; background: #071A2B">
     <div style="padding: 40px clamp(20px, 3vw, 44px); border-right: 1px solid #173650"><div style="font-family: 'Quantico'; font-weight: 700; font-style: italic; font-size: 50px; line-height: 1.05; color: #FCB412">2025</div><div style="color: #AFBDCB">First car finished in 15 years</div></div>
-    <div style="padding: 40px clamp(20px, 3vw, 44px); border-right: 1px solid #173650"><div style="font-family: 'Quantico'; font-weight: 700; font-style: italic; font-size: 50px; line-height: 1.05; color: #FCB412">[XX]</div><div style="color: #AFBDCB">Student members</div></div>
+    <div style="padding: 40px clamp(20px, 3vw, 44px); border-right: 1px solid #173650"><div style="font-family: 'Quantico'; font-weight: 700; font-style: italic; font-size: 50px; line-height: 1.05; color: #FCB412">187</div><div style="color: #AFBDCB">Student members</div></div>
     <div style="padding: 40px clamp(20px, 3vw, 44px)"><div style="font-family: 'Quantico'; font-weight: 700; font-style: italic; font-size: 50px; line-height: 1.05; color: #FCB412">5</div><div style="color: #AFBDCB">Subteams, one car</div></div>
   </section>
 
@@ -122,10 +122,9 @@ button{font:inherit}
           <img id="car360img" src="assets/car/6_5.jpg" alt="" draggable="false" style="display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none">
           <div style="position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: rgba(4,18,31,0.85); color: #fff; font-family: 'Quantico'; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">⟲ Drag to rotate · 360°</div>
         </div>
-        <div style="position: absolute; left: 4%; top: 12%"><div style="font-family: 'Quantico'; font-size: 15px; letter-spacing: 0.04em; color: #FCB412; margin-bottom: 4px">MASS</div><div style="font-family: 'Quantico'; font-weight: 700; font-size: 40px; line-height: 1">[000] kg</div></div>
-        <div style="position: absolute; right: 4%; top: 12%; text-align: right"><div style="font-family: 'Quantico'; font-size: 15px; letter-spacing: 0.04em; color: #FCB412; margin-bottom: 4px">POWER</div><div style="font-family: 'Quantico'; font-weight: 700; font-size: 40px; line-height: 1">[00] hp</div></div>
+        <div style="position: absolute; left: 4%; top: 12%"><div style="font-family: 'Quantico'; font-size: 15px; letter-spacing: 0.04em; color: #FCB412; margin-bottom: 4px">MASS</div><div style="font-family: 'Quantico'; font-weight: 700; font-size: 40px; line-height: 1">TBA</div></div>
+        <div style="position: absolute; right: 4%; top: 12%; text-align: right"><div style="font-family: 'Quantico'; font-size: 15px; letter-spacing: 0.04em; color: #FCB412; margin-bottom: 4px">POWER</div><div style="font-family: 'Quantico'; font-weight: 700; font-size: 40px; line-height: 1">~95 hp</div></div>
         <div style="position: absolute; left: 4%; bottom: 7%"><div style="font-family: 'Quantico'; font-size: 15px; letter-spacing: 0.04em; color: #FCB412; margin-bottom: 4px">0–100 KM/H</div><div style="font-family: 'Quantico'; font-weight: 700; font-size: 40px; line-height: 1">[0.0] s</div></div>
-        <div style="position: absolute; right: 4%; bottom: 7%; text-align: right"><div style="font-family: 'Quantico'; font-size: 15px; letter-spacing: 0.04em; color: #FCB412; margin-bottom: 4px">WHEELBASE</div><div style="font-family: 'Quantico'; font-weight: 700; font-size: 40px; line-height: 1">[0000] mm</div></div>
       </div>
     </div>
   </section>
@@ -147,8 +146,8 @@ button{font:inherit}
             <h3 style="margin: 0 0 12px; font-family: 'Quantico'; font-weight: 700; font-style: italic; font-size: 34px; line-height: 1.05; text-transform: uppercase"><span data-current="name"></span></h3>
             <p style="margin: 0 0 24px; color: #C9D3DD"><span data-current="desc"></span></p>
             <dl style="margin: 0 0 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 64px; text-align: center">
-              <div><dt style="font-family: 'Quantico'; font-size: 12px; color: #9FB0C0">LEAD</dt><dd style="margin: 2px 0 0; font-weight: 700">[Name]</dd></div>
-              <div><dt style="font-family: 'Quantico'; font-size: 12px; color: #9FB0C0">MEMBERS</dt><dd style="margin: 2px 0 0; font-weight: 700">[XX]</dd></div>
+              <div><dt style="font-family: 'Quantico'; font-size: 12px; color: #9FB0C0">LEAD</dt><dd style="margin: 2px 0 0; font-weight: 700"><span data-current="lead"></span></dd></div>
+              <div><dt style="font-family: 'Quantico'; font-size: 12px; color: #9FB0C0">MEMBERS</dt><dd style="margin: 2px 0 0; font-weight: 700"><span data-current="members"></span></dd></div>
               <div style="flex: 1 1 100%"><dt style="font-family: 'Quantico'; font-size: 12px; color: #9FB0C0">CURRENT PROJECTS</dt><dd style="margin: 2px 0 0; font-weight: 700"><span data-current="projects"></span></dd></div>
             </dl>
             <a href="#join" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--current-col); color: var(--current-fg); text-decoration: none; font-family: 'Quantico'; font-weight: 700; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Join this subteam</a>
@@ -270,11 +269,11 @@ button{font:inherit}
 <script>
 // ===== Site data — edit these lists to change content =====
 const SUBTEAMS = [
-      { num: '01', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Body & Aerodynamics', desc: 'Bodywork, packaging and aerodynamic surfaces, from CFD studies to composite layup in the shop.', tools: '[CFD tool, …]', photo: 'Photo — bodywork', projects: '[Project 1, Project 2, …]' },
-      { num: '02', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Vehicle Dynamics', desc: 'Suspension geometry, steering, brakes and tires. Kinematics and load cases decide how the car turns, grips and stops.', tools: '[OptimumK, …]', photo: 'Photo — suspension close-up', projects: '[Project 1, Project 2, …]' },
-      { num: '03', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Electrical', desc: 'Wiring harness, sensors, data acquisition and the car’s electronics — and the groundwork for an electric car.', tools: '[KiCad, …]', photo: 'Photo — wiring harness / electronics', projects: '[Project 1, Project 2, …]' },
-      { num: '04', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Powertrain', desc: 'Engine, intake, exhaust, cooling and drivetrain. This team turns fuel into lap time.', tools: '[SolidWorks, …]', photo: 'Photo — engine bay', projects: '[Project 1, Project 2, …]' },
-      { num: '05', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Cockpit & Driver Safety', desc: 'Seat, controls, harness, firewall and impact protection — keeping the driver comfortable, in control and safe.', tools: '[SolidWorks, …]', photo: 'Photo — driver in cockpit', projects: '[Project 1, Project 2, …]' }
+      { num: '01', lead: 'Abigail', members: '5', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Body & Aerodynamics', desc: 'Bodywork, packaging and aerodynamic surfaces, from CFD studies to composite layup in the shop.', tools: '[CFD tool, …]', photo: 'Photo — bodywork', projects: '[Project 1, Project 2, …]' },
+      { num: '02', lead: 'Matthew', members: '5', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Vehicle Dynamics', desc: 'Suspension geometry, steering, brakes and tires. Kinematics and load cases decide how the car turns, grips and stops.', tools: '[OptimumK, …]', photo: 'Photo — suspension close-up', projects: '[Project 1, Project 2, …]' },
+      { num: '03', lead: 'Ali & Zaid', members: '3', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Electrical', desc: 'Wiring harness, sensors, data acquisition and the car’s electronics — and the groundwork for an electric car.', tools: '[KiCad, …]', photo: 'Photo — wiring harness / electronics', projects: '[Project 1, Project 2, …]' },
+      { num: '04', lead: 'Capstone team', members: '6', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Powertrain', desc: 'Engine, intake, exhaust, cooling and drivetrain. This team turns fuel into lap time.', tools: '[SolidWorks, …]', photo: 'Photo — engine bay', projects: '[Project 1, Project 2, …]' },
+      { num: '05', lead: 'Tyler', members: '3', col: '#CC123C', fg: '#FFFFFF', tint: '#FCB412', name: 'Cockpit & Driver Safety', desc: 'Seat, controls, harness, firewall and impact protection — keeping the driver comfortable, in control and safe.', tools: '[SolidWorks, …]', photo: 'Photo — driver in cockpit', projects: '[Project 1, Project 2, …]' }
     ];
 
 // Sponsors by tier: name, site (shown under the logo), url (link), logo (image path; '' shows the name instead)
